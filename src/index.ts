@@ -74,4 +74,4 @@ export * from './utils/toDate';
 export * from './utils/utcToZonedDate';
 export * from './utils/zonedToUtc';
 
-export * from './styles';
+export * from './styles/getThinScrollbarStyles';

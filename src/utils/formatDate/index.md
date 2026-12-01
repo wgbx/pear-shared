@@ -4,7 +4,7 @@ title: formatDate
 
 # formatDate
 
-See [Constants](/constants) for `DATE_FORMAT`, `TIMEZONE_MAP`, and `DEFAULT_TIMEZONE`.
+See [`DATE_FORMAT`](/constants/date-format), [`TIMEZONE_MAP`](/constants/timezone-map), and [`DEFAULT_TIMEZONE`](/constants/default-timezone).
 
 Format a date with a date-fns pattern. Returns `''` for invalid input.
 

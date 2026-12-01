@@ -1,22 +1,23 @@
 import { type ButtonProps as MuiButtonProps } from '@mui/material';
 import { type ReactNode } from 'react';
 
-import { type ButtonAppearance } from '@/constants/button';
-import { type UiSize } from '@/constants/size';
+import { type ButtonAppearance } from '@/constants/buttonAppearance';
+import { type UiSize } from '@/constants/uiSize';
 
-export type { ButtonAppearance, ButtonSizeToken } from '@/constants/button';
-export type { UiSize } from '@/constants/size';
+export type { ButtonAppearance } from '@/constants/buttonAppearance';
+export type { ButtonSizeToken } from '@/constants/buttonSizeToken';
+export type { UiSize } from '@/constants/uiSize';
 
-export {
-  BUTTON_APPEARANCE,
-  BUTTON_APPEARANCES,
-  BUTTON_SIZE_CONFIG,
-  BUTTON_SIZE_TOKEN,
-  UI_SIZE_TO_BUTTON_TOKEN,
-  resolveButtonSizeToken,
-} from '@/constants/button';
+export { BUTTON_APPEARANCE } from '@/constants/buttonAppearance';
+export { BUTTON_APPEARANCES } from '@/constants/buttonAppearances';
+export { BUTTON_SIZE_CONFIG } from '@/constants/buttonSizeConfig';
+export { BUTTON_SIZE_TOKEN } from '@/constants/buttonSizeToken';
+export { resolveButtonSizeToken } from '@/constants/resolveButtonSizeToken';
+export { UI_SIZE_TO_BUTTON_TOKEN } from '@/constants/uiSizeToButtonToken';
 
-export { UI_SIZE, UI_SIZES, isUiSize } from '@/constants/size';
+export { isUiSize } from '@/constants/isUiSize';
+export { UI_SIZE } from '@/constants/uiSize';
+export { UI_SIZES } from '@/constants/uiSizes';
 
 export interface MainButtonProps extends Omit<
   MuiButtonProps,

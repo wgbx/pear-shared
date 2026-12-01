@@ -45,4 +45,4 @@ optimizeImageUrl(src, { width: 4096, strategy: 'scale' });
 
 ## Constants
 
-See [Constants](/constants) for `CLOUDINARY_QUALITY_MODE`, `C_DEFAULT_SCALE_WIDTH`, `C_FIT_MAX_DIMENSION`, `C_FIT_RETINA_DPR`, and CDN path parts.
+See [`CLOUDINARY_QUALITY_MODE`](/constants/cloudinary-quality-mode), [`C_DEFAULT_SCALE_WIDTH`](/constants/c-default-scale-width), [`C_FIT_MAX_DIMENSION`](/constants/c-fit-max-dimension), [`C_FIT_RETINA_DPR`](/constants/c-fit-retina-dpr), [`CLOUDINARY_IMAGE_UPLOAD_PATH_PART`](/constants/cloudinary-image-upload-path-part), and [`CLOUDINARY_VIDEO_UPLOAD_PATH_PART`](/constants/cloudinary-video-upload-path-part).

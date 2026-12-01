@@ -4,7 +4,7 @@ title: utcToZonedDate
 
 # utcToZonedDate
 
-See [Constants](/constants) for `DATE_FORMAT`, `TIMEZONE_MAP`, and `DEFAULT_TIMEZONE`.
+See [`DATE_FORMAT`](/constants/date-format), [`TIMEZONE_MAP`](/constants/timezone-map), and [`DEFAULT_TIMEZONE`](/constants/default-timezone).
 
 Convert a UTC date to a `Date` in the target timezone. Requires `date-fns-tz`.
 

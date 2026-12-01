@@ -1,0 +1,7 @@
+import { BUTTON_APPEARANCE } from '@/constants/buttonAppearance';
+
+export const BUTTON_APPEARANCES = [
+  BUTTON_APPEARANCE.PRIMARY,
+  BUTTON_APPEARANCE.GHOST,
+  BUTTON_APPEARANCE.OUTLINE,
+] as const;

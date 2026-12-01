@@ -1,12 +1,8 @@
 ---
-title: styles
+title: getThinScrollbarStyles
 ---
 
-# styles
-
-Shared style helpers for Pear UI.
-
-## getThinScrollbarStyles
+# getThinScrollbarStyles
 
 Thin scrollbar for overflow containers.
 

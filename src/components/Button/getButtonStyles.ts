@@ -2,10 +2,10 @@ import { type Theme } from '@mui/material/styles';
 
 import {
   BUTTON_APPEARANCE,
-  BUTTON_SIZE_CONFIG,
   type ButtonAppearance,
-  type ButtonSizeToken,
-} from '@/constants/button';
+} from '@/constants/buttonAppearance';
+import { BUTTON_SIZE_CONFIG } from '@/constants/buttonSizeConfig';
+import { type ButtonSizeToken } from '@/constants/buttonSizeToken';
 
 export function getButtonStyles(
   theme: Theme,

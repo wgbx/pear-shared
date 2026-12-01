@@ -1,0 +1,1 @@
+export const WEB_SHARE_LINK_DEFAULT_SUCCESS_MESSAGE = 'Copied!';
