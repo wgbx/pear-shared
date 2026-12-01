@@ -16,6 +16,7 @@ export * from './components/ManageButton';
 export * from './components/Menu';
 export * from './components/MaybeClickable';
 export * from './components/Popover';
+export * from './components/RemountOnReveal';
 // Row / Col: not publicly exported yet (see src/components/Row/index.md)
 export * from './components/SelectDropdown';
 export * from './components/Sortable';
