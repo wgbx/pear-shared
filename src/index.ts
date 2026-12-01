@@ -18,6 +18,7 @@ export * from './components/MaybeClickable';
 export * from './components/Popover';
 // Row / Col: not publicly exported yet (see src/components/Row/index.md)
 export * from './components/SelectDropdown';
+export * from './components/Sortable';
 export * from './components/Spin';
 export * from './components/StatusTag';
 export * from './components/TextAlignToggle';
