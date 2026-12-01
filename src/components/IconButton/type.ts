@@ -1,7 +1,7 @@
 import { type IconButtonProps as MuiIconButtonProps } from '@mui/material';
 import { type ReactNode } from 'react';
 
-import { UI_SIZE, type UiSize } from '@/constants/uiSize';
+import { UI_SIZE, type UiSize } from '@/constants';
 
 /** IconButton supports three `UI_SIZE` values; `xsmall` is not allowed. */
 export type IconButtonSize = Exclude<UiSize, typeof UI_SIZE.XSMALL>;

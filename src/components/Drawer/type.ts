@@ -8,7 +8,7 @@ import {
   type TypographyProps,
 } from '@mui/material';
 import { type ReactNode } from 'react';
-import { type ButtonAppearance } from '@/constants/buttonAppearance';
+import { type ButtonAppearance } from '@/constants';
 
 export const DRAWER_STYLE_TYPE = {
   DEFAULT: 'default',
