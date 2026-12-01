@@ -1,7 +1,7 @@
 import type { BoxProps } from '@mui/material';
 import type { ImgHTMLAttributes } from 'react';
 
-import type { OptimizeImageOptions } from '@/utils/optimizeImageUrl';
+import type { OptimizeImageOptions } from '@/utils';
 
 export interface ImageProps
   extends

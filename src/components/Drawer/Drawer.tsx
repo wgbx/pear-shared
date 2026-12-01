@@ -1,5 +1,5 @@
 import { Box, Stack, styled } from '@mui/material';
-import { useIsDesktop } from '@/hooks/useIsDesktop';
+import { useIsDesktop } from '@/hooks';
 import { DrawerContainer } from './DrawerContainer';
 import { DrawerHeader } from './DrawerHeader';
 import { DrawerStyleTypeContext } from './DrawerStyleTypeContext';

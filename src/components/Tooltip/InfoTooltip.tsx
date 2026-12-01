@@ -6,7 +6,7 @@ import type { ReactElement } from 'react';
 
 import { Tooltip } from './Tooltip';
 import type { InfoTooltipProps } from './type';
-import { isString } from '@/utils/isString';
+import { isString } from '@/utils';
 
 const StyledInformationLine = styled(InformationLine)({
   cursor: 'pointer',

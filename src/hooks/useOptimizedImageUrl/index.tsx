@@ -1,9 +1,6 @@
 import { useMemo } from 'react';
 
-import {
-  optimizeImageUrl,
-  type OptimizeImageOptions,
-} from '@/utils/optimizeImageUrl';
+import { optimizeImageUrl, type OptimizeImageOptions } from '@/utils';
 
 export function useOptimizedImageUrl(
   src: string,

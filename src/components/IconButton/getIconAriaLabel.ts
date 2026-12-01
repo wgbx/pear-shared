@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 
-import { isString } from '@/utils/isString';
+import { isString } from '@/utils';
 
 function getComponentName(type: unknown): string | undefined {
   if (!type || isString(type)) {

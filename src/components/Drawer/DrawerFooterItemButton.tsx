@@ -1,7 +1,7 @@
 import { styled } from '@mui/material';
 import { useMemoizedFn, useTimeout } from 'ahooks';
 import { type ReactElement, useState } from 'react';
-import { isPromiseLike } from '@/utils/isPromiseLike';
+import { isPromiseLike } from '@/utils';
 import {
   BUTTON_APPEARANCE,
   Button,

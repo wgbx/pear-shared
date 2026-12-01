@@ -14,7 +14,7 @@ import {
 
 import { DefaultContent } from './DefaultContent';
 import { TooltipProps } from './type';
-import { isFunction } from '@/utils/isFunction';
+import { isFunction } from '@/utils';
 
 type TooltipChildProps = {
   onClick?: (event: MouseEvent<HTMLElement>) => void;

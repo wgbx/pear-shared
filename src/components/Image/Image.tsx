@@ -11,7 +11,7 @@ import {
 } from 'react';
 
 import { DEFAULT_IMAGE_FALLBACK, isDebug } from '@/constants';
-import { useOptimizedImageUrl } from '@/hooks/useOptimizedImageUrl';
+import { useOptimizedImageUrl } from '@/hooks';
 
 import type { ImageProps } from './type';
 

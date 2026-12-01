@@ -1,6 +1,6 @@
 import { useMemoizedFn } from 'ahooks';
 
-import { isPromiseLike } from '@/utils/isPromiseLike';
+import { isPromiseLike } from '@/utils';
 import { MenuItem } from './MenuItem';
 import type { MenuDropdownItem } from './type';
 
