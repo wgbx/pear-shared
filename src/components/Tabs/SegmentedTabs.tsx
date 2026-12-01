@@ -1,5 +1,5 @@
 import { styled } from '@mui/material';
-import { Tabs } from './index';
+import { Tabs } from './Tabs';
 import { type TabsProps } from './type';
 
 const StyledSegmentedTabs = styled(Tabs, {
