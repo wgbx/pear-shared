@@ -395,7 +395,7 @@ export interface MenuItemProps {
 
 1. H1 title matching component name
 2. Short intro in English (1-2 sentences)
-3. `## Demos` section with at least Basic Usage
+3. `## Examples` section with at least Basic Usage
 4. `## API` section with props table
 
 **API tables:**
@@ -410,7 +410,7 @@ export interface MenuItemProps {
 
 A popover component built on top of MUI Popover with custom styling.
 
-## Demos
+## Examples
 
 ### Basic Usage
 
