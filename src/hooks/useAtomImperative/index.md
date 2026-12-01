@@ -20,32 +20,16 @@ Click **+1** a few times. The `useAtomValue` card re-renders on every change, wh
 
 ```tsx
 import { Button, useAtomImperative } from '@bosinc/shared';
+import { Divider, Paper, Stack, Typography } from '@mui/material';
 import { atom, useAtomValue } from 'jotai';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 const countAtom = atom(0);
-
-const cardStyle = {
-  flex: '1 1 220px',
-  padding: 16,
-  border: '1px solid rgba(0, 0, 0, 0.1)',
-  borderRadius: 8,
-} as const;
-const titleStyle = { margin: 0, fontSize: 14, fontWeight: 600 } as const;
-const hintStyle = { margin: '4px 0 12px', fontSize: 12, color: '#6b7280' };
-const rowStyle = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  padding: '6px 0',
-  fontSize: 14,
-  borderTop: '1px solid rgba(0, 0, 0, 0.06)',
-} as const;
-const valueStyle = { fontFamily: 'ui-monospace, monospace', fontWeight: 600 };
 
 // Counts commits by writing straight to the DOM, so the counter never causes a
 // re-render itself and is not inflated by StrictMode's double rendering.
 function useRenderCount() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const count = useRef(0);
 
   useEffect(() => {
@@ -62,23 +46,61 @@ function useRenderCount() {
   return ref;
 }
 
+function Card({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint: string;
+  children: ReactNode;
+}) {
+  return (
+    <Paper variant="outlined" sx={{ flex: 1, p: 2 }}>
+      <Stack sx={{ gap: 1 }}>
+        <div>
+          <Typography variant="subtitle2">{title}</Typography>
+          <Typography variant="body2" sx={{ color: 'shades.600' }}>
+            {hint}
+          </Typography>
+        </div>
+        <Divider />
+        {children}
+      </Stack>
+    </Paper>
+  );
+}
+
+function Stat({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Stack
+      sx={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+      }}
+    >
+      <Typography variant="body2" sx={{ color: 'shades.600' }}>
+        {label}
+      </Typography>
+      {children}
+    </Stack>
+  );
+}
+
 function Subscribed() {
   const count = useAtomValue(countAtom);
   const renders = useRenderCount();
 
   return (
-    <div style={cardStyle}>
-      <h4 style={titleStyle}>useAtomValue</h4>
-      <p style={hintStyle}>Subscribes: re-renders on every change.</p>
-      <div style={rowStyle}>
-        <span>count</span>
-        <b style={valueStyle}>{count}</b>
-      </div>
-      <div style={rowStyle}>
-        <span>renders</span>
-        <b ref={renders} style={valueStyle} />
-      </div>
-    </div>
+    <Card title="useAtomValue" hint="Subscribes: re-renders on every change.">
+      <Stat label="count">
+        <Typography variant="subtitle2">{count}</Typography>
+      </Stat>
+      <Stat label="renders">
+        <Typography ref={renders} component="span" variant="subtitle2" />
+      </Stat>
+    </Card>
   );
 }
 
@@ -88,21 +110,18 @@ function Imperative() {
   const renders = useRenderCount();
 
   return (
-    <div style={cardStyle}>
-      <h4 style={titleStyle}>useAtomImperative</h4>
-      <p style={hintStyle}>Does not subscribe: reads only when asked.</p>
-      <div style={rowStyle}>
-        <span>snapshot</span>
-        <b style={valueStyle}>{snapshot ?? '-'}</b>
-      </div>
-      <div style={rowStyle}>
-        <span>renders</span>
-        <b ref={renders} style={valueStyle} />
-      </div>
-      <div style={{ marginTop: 12 }}>
-        <Button onClick={() => setSnapshot(get(countAtom))}>Read now</Button>
-      </div>
-    </div>
+    <Card
+      title="useAtomImperative"
+      hint="Does not subscribe: reads only when asked."
+    >
+      <Stat label="snapshot">
+        <Typography variant="subtitle2">{snapshot ?? '-'}</Typography>
+      </Stat>
+      <Stat label="renders">
+        <Typography ref={renders} component="span" variant="subtitle2" />
+      </Stat>
+      <Button onClick={() => setSnapshot(get(countAtom))}>Read now</Button>
+    </Card>
   );
 }
 
@@ -110,15 +129,15 @@ export default () => {
   const { set } = useAtomImperative();
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div>
+    <Stack sx={{ gap: 2 }}>
+      <Stack sx={{ flexDirection: 'row' }}>
         <Button onClick={() => set(countAtom, (prev) => prev + 1)}>+1</Button>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+      </Stack>
+      <Stack sx={{ flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
         <Subscribed />
         <Imperative />
-      </div>
-    </div>
+      </Stack>
+    </Stack>
   );
 };
 ```
@@ -129,6 +148,7 @@ Click the button to change the count, then press any key. The listener reads the
 
 ```tsx
 import { Button, useAtomImperative } from '@bosinc/shared';
+import { Paper, Stack, Typography } from '@mui/material';
 import { useEventListener } from 'ahooks';
 import { atom, useAtomValue } from 'jotai';
 import { useState } from 'react';
@@ -155,36 +175,19 @@ function KeyReader() {
   });
 
   return (
-    <div
-      style={{
-        padding: '8px 12px',
-        fontFamily: 'ui-monospace, monospace',
-        fontSize: 13,
-        color: '#374151',
-        background: 'rgba(0, 0, 0, 0.04)',
-        borderRadius: 6,
-      }}
-    >
+    <Typography variant="body2" sx={{ color: 'shades.600' }}>
       {message}
-    </div>
+    </Typography>
   );
 }
 
 export default () => (
-  <div
-    style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'flex-start',
-      gap: 12,
-      padding: 16,
-      border: '1px solid rgba(0, 0, 0, 0.1)',
-      borderRadius: 8,
-    }}
-  >
-    <Counter />
-    <KeyReader />
-  </div>
+  <Paper variant="outlined" sx={{ p: 2 }}>
+    <Stack sx={{ alignItems: 'flex-start', gap: 1.5 }}>
+      <Counter />
+      <KeyReader />
+    </Stack>
+  </Paper>
 );
 ```
 
