@@ -205,12 +205,6 @@ importers:
       jotai:
         specifier: 2.9.3
         version: 2.9.3(@types/react@19.2.14)(react@19.2.4)
-      react:
-        specifier: 19.2.4
-        version: 19.2.4
-      react-dom:
-        specifier: 19.2.4
-        version: 19.2.4(react@19.2.4)
     devDependencies:
       '@commitlint/cli':
         specifier: 21.2.4
@@ -251,6 +245,12 @@ importers:
       publint:
         specifier: 0.3.25
         version: 0.3.25
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
       release-it:
         specifier: 20.2.1
         version: 20.2.1(@types/node@25.5.0)(supports-color@8.1.1)
