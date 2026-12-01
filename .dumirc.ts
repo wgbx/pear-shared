@@ -39,7 +39,7 @@ export default defineConfig({
       { title: 'Components', link: 'components/alert' },
       { title: 'Hooks', link: 'hooks/use-copy-to-clipboard' },
       { title: 'Constants', link: 'constants' },
-      { title: 'Utils', link: 'utils/numeric' },
+      { title: 'Utils', link: 'utils/format-date' },
       { title: 'Styles', link: 'styles' },
       { title: 'Changelog', link: 'changelog' },
     ],

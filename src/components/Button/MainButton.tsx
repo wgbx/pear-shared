@@ -2,7 +2,7 @@ import { CircularProgress, Button as MuiButton, styled } from '@mui/material';
 import { useBoolean, useMemoizedFn } from 'ahooks';
 import { type MouseEvent, type ReactElement } from 'react';
 
-import { isPromiseLike } from '@/utils/function';
+import { isPromiseLike } from '@/utils/isPromiseLike';
 
 import { getButtonStyles } from './getButtonStyles';
 import {

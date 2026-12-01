@@ -6,7 +6,7 @@ title: Constants
 
 `DATE_FORMAT`
 
-Common [date-fns](https://date-fns.org/) format pattern constants. Used by `@utils/date` formatters.
+Common [date-fns](https://date-fns.org/) format pattern constants. Used by `formatDate`, `formatDateInTimeZone` and `formatDateTimeDisplay`.
 
 | Property                  | Pattern               | Example               |
 | ------------------------- | --------------------- | --------------------- |
@@ -46,7 +46,7 @@ formatDateInTimeZone(new Date(), { timeZone: DEFAULT_TIMEZONE });
 
 `TIMEZONE_MAP`
 
-Common IANA timezone identifiers for `@utils/date` formatters and converters.
+Common IANA timezone identifiers for the date formatters and converters (`formatDateInTimeZone`, `utcToZonedDate`, `zonedToUtc`).
 
 | Property              | IANA ID               | Region / notes             |
 | --------------------- | --------------------- | -------------------------- |

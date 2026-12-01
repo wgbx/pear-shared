@@ -3,7 +3,7 @@ import { useMemoizedFn } from 'ahooks';
 import { type ReactElement } from 'react';
 
 import { getThinScrollbarStyles } from '@/styles';
-import { isObject } from '@/utils/function';
+import { isObject } from '@/utils/isObject';
 import { SelectDropdownOptionItem } from './SelectDropdownOptionItem';
 import type { SelectDropdownOption, SelectDropdownProps } from './type';
 
