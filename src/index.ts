@@ -26,6 +26,7 @@ export * from './components/Tooltip';
 export * from './components/Tabs';
 
 export * from './hooks/useAnchorEl';
+export * from './hooks/useAtomImperative';
 export * from './hooks/useCopyToClipboard';
 export * from './hooks/useIsDesktop';
 export * from './hooks/useIsMobile';
