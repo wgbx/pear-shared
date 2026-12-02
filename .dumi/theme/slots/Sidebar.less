@@ -1,3 +1,22 @@
+// dumi's default sidebar is 184px wide, which cuts off names such as
+// useCopyToClipboard. Widen it on desktop. The mobile drawer (<= 767px) keeps
+// its default. The header's left block is left alone: widening it as well
+// pushes the nav items into the search box.
+@sidebar-width: 280px;
+
+@media only screen and (min-width: 768px) {
+  .dumi-default-doc-layout .dumi-default-sidebar {
+    width: @sidebar-width;
+  }
+}
+
+// Wrap long names (e.g. COPY_TO_CLIPBOARD_DEFAULT_SUCCESS_MESSAGE) instead of
+// hiding them behind an ellipsis.
+.dumi-default-doc-layout .dumi-default-sidebar > dl > dd > a {
+  white-space: normal;
+  text-overflow: clip;
+}
+
 .pear-sidebar-link {
   display: flex;
   align-items: center;
@@ -8,9 +27,7 @@
 .pear-sidebar-link-title {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .pear-sidebar-status {
