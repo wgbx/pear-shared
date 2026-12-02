@@ -5,6 +5,20 @@ order: 2
 
 # Changelog
 
+## [0.1.31](https://github.com/bosinc/pear-shared/compare/0.1.30...0.1.31) (2026-12-02)
+
+### Bug Fixes
+
+- **tabs:** import Tabs from its file to break an import cycle ([d7fa103](https://github.com/bosinc/pear-shared/commit/d7fa103671df9bd8c7fa7683ba9531578a1ed3e1))
+
+### Features
+
+- **components:** add BottomSafeArea ([cb072cf](https://github.com/bosinc/pear-shared/commit/cb072cf39a50accea0ac6b5f96e3a444e0111242))
+- **components:** add RemountOnReveal ([ed42a8e](https://github.com/bosinc/pear-shared/commit/ed42a8ebe94003969e574b80d3597971ccbf966b))
+- **hooks:** add useAtomImperative ([794d4f6](https://github.com/bosinc/pear-shared/commit/794d4f6d49bc775ebb3b6aab82cca21248dfc395))
+- **sortable:** add Sortable component built on @dnd-kit/react ([d935357](https://github.com/bosinc/pear-shared/commit/d93535790b266907dfb985c09265f2166f82ca49))
+- **utils:** add stopEvent ([6c128eb](https://github.com/bosinc/pear-shared/commit/6c128eb9a72337f1e411082122e0540a0a5dd796))
+
 ## [0.1.30](https://github.com/bosinc/pear-shared/compare/0.1.29...0.1.30) (2026-10-28)
 
 ### Bug Fixes
