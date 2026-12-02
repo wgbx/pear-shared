@@ -1,6 +1,7 @@
 // Row / Col: not publicly exported yet (see ./Row/index.md)
 export * from './Alert';
 export * from './BackToTop';
+export * from './BottomSafeArea';
 export * from './Button';
 export * from './Collapse';
 export * from './Drawer';

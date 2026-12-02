@@ -1,4 +1,5 @@
-import { Box, Stack, styled } from '@mui/material';
+import { Stack, styled } from '@mui/material';
+import { BottomSafeArea } from '@/components/BottomSafeArea';
 import { useIsDesktop } from '@/hooks';
 import { DrawerContainer } from './DrawerContainer';
 import { DrawerHeader } from './DrawerHeader';
@@ -26,12 +27,11 @@ const DrawerContent = styled(Stack, {
   overflow: 'auto',
 });
 
-const DrawerFooter = styled(Box, {
+const DrawerFooter = styled(BottomSafeArea, {
   name: 'Drawer',
   slot: 'footer',
 })({
   flexShrink: 0,
-  paddingBottom: 'max(env(safe-area-inset-bottom), 0px)',
 });
 
 const DrawerFooterContent = styled(Stack, {
