@@ -1,4 +1,5 @@
 import { ThemeProvider } from '@mui/material/styles';
+import { NuqsAdapter } from 'nuqs/adapters/react';
 import { StrictMode, type ReactNode } from 'react';
 
 import { AlertContainer } from '@bosinc/shared';
@@ -14,7 +15,7 @@ export default {
         <ThemeProvider theme={theme}>
           <>
             <AlertContainer />
-            {LastRootContainer}
+            <NuqsAdapter>{LastRootContainer}</NuqsAdapter>
           </>
         </ThemeProvider>
       </StrictMode>

@@ -4,5 +4,6 @@ export * from './useCopyToClipboard';
 export * from './useIsDesktop';
 export * from './useIsMobile';
 export * from './useOptimizedImageUrl';
+export * from './useQueryParamState';
 export * from './useSelectDropdown';
 export * from './useWebShareLink';
