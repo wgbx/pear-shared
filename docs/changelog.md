@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+## [0.1.33](https://github.com/bosinc/pear-shared/compare/0.1.32...0.1.33) (2026-12-04)
+
+### Bug Fixes
+
+- **Button:** keep MainButton accessible name while loading ([38ee593](https://github.com/bosinc/pear-shared/commit/38ee59333a6b16601852aa937b8667303afe92f6))
+
 ## [0.1.32](https://github.com/bosinc/pear-shared/compare/0.1.31...0.1.32) (2026-12-04)
 
 ### Features
