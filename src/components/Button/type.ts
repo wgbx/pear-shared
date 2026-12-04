@@ -24,7 +24,8 @@ export interface MainButtonProps extends Omit<
   icon?: ReactNode;
   loading?: boolean;
   /**
-   * When true, automatically shows loading while `onClick` returns a Promise.
+   * When true (default), automatically shows loading while `onClick` returns a
+   * Promise. Pass `false` to opt out (e.g. navigation-only clicks).
    */
   isAsync?: boolean;
   appearance?: ButtonAppearance;

@@ -27,7 +27,8 @@ const StyledMainButton = styled(MuiButton, {
 );
 
 /**
- * Pear Design **Btn-CTA** button with `appearance`, `UI_SIZE`, and optional `isAsync`.
+ * Pear Design **Btn-CTA** button with `appearance`, `UI_SIZE`, and `isAsync`
+ * (defaults to `true` so Promise `onClick` handlers show loading automatically).
  */
 export function MainButton({
   label,
@@ -36,7 +37,7 @@ export function MainButton({
   startIcon,
   endIcon,
   loading,
-  isAsync,
+  isAsync = true,
   disabled,
   appearance = BUTTON_APPEARANCE.PRIMARY,
   size = UI_SIZE.MEDIUM,

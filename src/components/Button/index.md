@@ -7,7 +7,7 @@ title: Button
 Two button styles:
 
 - **Button** — thin MUI wrapper (`variant` / `color` / `loading`)
-- **MainButton** — Pear Design Btn-CTA (`appearance` / `UI_SIZE` / `isAsync`)
+- **MainButton** — Pear Design Btn-CTA (`appearance` / `UI_SIZE` / `isAsync` default `true`)
 
 ## Button
 
@@ -136,14 +136,13 @@ export default () => (
 
 ### Async click (`isAsync`)
 
-When `isAsync` is set, the button shows loading automatically if `onClick` returns a Promise—no manual `loading` state needed for save/submit.
+`isAsync` defaults to `true`: if `onClick` returns a Promise, the button shows loading and stays disabled until it settles—no manual `loading` state for save/submit. Pass `isAsync={false}` to opt out.
 
 ```tsx
 import { MainButton } from '@bosinc/shared';
 
 export default () => (
   <MainButton
-    isAsync
     label="Save"
     onClick={async () => {
       await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -188,7 +187,7 @@ export default () => (
 | label      | Button text when `children` is absent | `ReactNode`                              | `-`                         |
 | icon       | Icon shorthand for `startIcon`        | `ReactNode`                              | `-`                         |
 | loading    | Shows spinner and disables button     | `boolean`                                | `-`                         |
-| isAsync    | Auto-loading while `onClick` Promise  | `boolean`                                | `-`                         |
+| isAsync    | Auto-loading while `onClick` Promise  | `boolean`                                | `true`                      |
 | appearance | Btn-CTA style                         | `ButtonAppearance` (`BUTTON_APPEARANCE`) | `BUTTON_APPEARANCE.PRIMARY` |
 | size       | Component size                        | `UiSize` (`UI_SIZE`)                     | `UI_SIZE.MEDIUM`            |
 
