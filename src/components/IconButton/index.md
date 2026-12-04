@@ -4,7 +4,7 @@ title: IconButton
 
 # IconButton
 
-A clickable icon button with `icon` + `label` API and three `UI_SIZE` tokens mapped to icon sizes 16 / 24 / 48. Padding stays at `8px`.
+A clickable icon button with `icon` + `label` API and three `UI_SIZE` tokens mapped to rem glyph sizes (`1rem` / `1.5rem` / `3rem`). Padding stays at `8px`.
 
 ## Examples
 
@@ -32,11 +32,11 @@ export default () => {
 
 `size` reuses `UI_SIZE` (`small` / `medium` / `large`). `xsmall` is not supported.
 
-| `UI_SIZE` | Icon           |
-| --------- | -------------- |
-| `SMALL`   | 16px           |
-| `MEDIUM`  | 24px (default) |
-| `LARGE`   | 48px           |
+| `UI_SIZE` | Icon               |
+| --------- | ------------------ |
+| `SMALL`   | `1rem`             |
+| `MEDIUM`  | `1.5rem` (default) |
+| `LARGE`   | `3rem`             |
 
 ```tsx
 import { IconButton, UI_SIZE } from '@bosinc/shared';
@@ -104,5 +104,6 @@ Also accepts other MUI `IconButton` props except `children` and MUI `size`.
 Default styles:
 
 - Padding `8px` (`theme.spacing(1)`)
-- Hover / focus-visible / touch-active uses `shades.100`
+- Hover / touch-active uses `shades.100`
+- `:focus-visible` adds a `green.500` outline (plus `shades.100` fill)
 - Ripple disabled by default
