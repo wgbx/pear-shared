@@ -7,6 +7,14 @@ import {
   type ButtonSizeToken,
 } from '@/constants';
 
+function getFocusVisibleStyles(theme: Theme) {
+  return {
+    outline: `2px solid ${theme.palette.green[500]}`,
+    outlineOffset: '2px',
+    boxShadow: 'none',
+  };
+}
+
 export function getButtonStyles(
   theme: Theme,
   appearance: ButtonAppearance,
@@ -14,6 +22,7 @@ export function getButtonStyles(
 ) {
   const sizeConfig = BUTTON_SIZE_CONFIG[sizeToken];
   const { palette, spacing } = theme;
+  const focusVisible = getFocusVisibleStyles(theme);
 
   const base = {
     textTransform: 'none' as const,
@@ -51,7 +60,7 @@ export function getButtonStyles(
           'linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2))',
       },
       '&:focus-visible': {
-        boxShadow: 'none',
+        ...focusVisible,
         backgroundColor: palette.green[900],
         color: palette.white.a100,
         backgroundImage: 'none',
@@ -87,7 +96,7 @@ export function getButtonStyles(
         backgroundImage: `linear-gradient(${palette.black.a10}, ${palette.black.a10})`,
       },
       '&:focus-visible': {
-        boxShadow: 'none',
+        ...focusVisible,
         backgroundColor: palette.shades[50],
         color: palette.green[900],
         borderColor: palette.green[900],
@@ -122,7 +131,7 @@ export function getButtonStyles(
       backgroundImage: `linear-gradient(${palette.black.a10}, ${palette.black.a10})`,
     },
     '&:focus-visible': {
-      boxShadow: 'none',
+      ...focusVisible,
       backgroundColor: palette.green[50],
       color: palette.green[900],
       backgroundImage: 'none',

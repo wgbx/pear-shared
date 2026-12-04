@@ -12,7 +12,7 @@ const StyledIconButton = styled(MuiIconButton, {
   name: 'IconButton',
   slot: 'root',
   shouldForwardProp: (prop) => prop !== 'iconSize',
-})<{ iconSize: number }>(({ theme, iconSize }) => ({
+})<{ iconSize: string }>(({ theme, iconSize }) => ({
   padding: theme.spacing(1),
   borderRadius: theme.spacing(1),
   '& svg, & .MuiSvgIcon-root': {
@@ -25,6 +25,8 @@ const StyledIconButton = styled(MuiIconButton, {
   },
   '&:focus-visible': {
     backgroundColor: theme.palette.shades[100],
+    outline: `2px solid ${theme.palette.green[500]}`,
+    outlineOffset: '2px',
   },
   [`@media (hover: none)`]: {
     '&:active': {

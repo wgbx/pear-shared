@@ -9,9 +9,12 @@ export interface ButtonSizeConfig {
   paddingY?: number;
   borderRadius: number;
   gap: number;
-  iconSize: number;
-  fontSize: number;
+  /** Rem string for ADA font scaling (e.g. `1.5rem`). */
+  iconSize: string;
+  /** Rem string for ADA font scaling (e.g. `1rem`). */
+  fontSize: string;
   fontWeight: number;
+  /** Pixel size for MUI `CircularProgress` (not a CSS font-size). */
   loadingSize: number;
 }
 
@@ -22,8 +25,8 @@ export const BUTTON_SIZE_CONFIG: Record<ButtonSizeToken, ButtonSizeConfig> = {
     paddingY: 12,
     borderRadius: 1.5,
     gap: 8,
-    iconSize: 24,
-    fontSize: 16,
+    iconSize: '1.5rem',
+    fontSize: '1rem',
     fontWeight: 600,
     loadingSize: 20,
   },
@@ -32,8 +35,8 @@ export const BUTTON_SIZE_CONFIG: Record<ButtonSizeToken, ButtonSizeConfig> = {
     paddingX: 24,
     borderRadius: 1.25,
     gap: 8,
-    iconSize: 20,
-    fontSize: 14,
+    iconSize: '1.25rem',
+    fontSize: '0.875rem',
     fontWeight: 700,
     loadingSize: 18,
   },
@@ -43,8 +46,8 @@ export const BUTTON_SIZE_CONFIG: Record<ButtonSizeToken, ButtonSizeConfig> = {
     paddingY: 4,
     borderRadius: 1,
     gap: 4,
-    iconSize: 16,
-    fontSize: 14,
+    iconSize: '1rem',
+    fontSize: '0.875rem',
     fontWeight: 600,
     loadingSize: 16,
   },
@@ -54,8 +57,8 @@ export const BUTTON_SIZE_CONFIG: Record<ButtonSizeToken, ButtonSizeConfig> = {
     paddingY: 4,
     borderRadius: 0.75,
     gap: 4,
-    iconSize: 16,
-    fontSize: 12,
+    iconSize: '1rem',
+    fontSize: '0.75rem',
     fontWeight: 600,
     loadingSize: 14,
   },
