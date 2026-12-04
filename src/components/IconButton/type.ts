@@ -14,11 +14,11 @@ export const ICON_BUTTON_SIZES = [
 
 export const ICON_BUTTON_SIZE_CONFIG: Record<
   IconButtonSize,
-  { iconSize: number }
+  { iconSize: string }
 > = {
-  [UI_SIZE.LARGE]: { iconSize: 48 },
-  [UI_SIZE.MEDIUM]: { iconSize: 24 },
-  [UI_SIZE.SMALL]: { iconSize: 16 },
+  [UI_SIZE.LARGE]: { iconSize: '3rem' },
+  [UI_SIZE.MEDIUM]: { iconSize: '1.5rem' },
+  [UI_SIZE.SMALL]: { iconSize: '1rem' },
 };
 
 export function resolveIconButtonSize(size: unknown): IconButtonSize {
@@ -41,6 +41,6 @@ export interface IconButtonProps extends Omit<
   icon: ReactNode;
   /** Accessible label. Defaults to the icon component name. */
   label?: string;
-  /** Icon size token. Maps to 16 / 24 / 48. */
+  /** Icon size token. Maps to rem glyph sizes (`3rem` / `1.5rem` / `1rem`). */
   size?: IconButtonSize;
 }
