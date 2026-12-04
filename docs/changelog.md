@@ -5,6 +5,14 @@ order: 2
 
 # Changelog
 
+## [0.1.32](https://github.com/bosinc/pear-shared/compare/0.1.31...0.1.32) (2026-12-04)
+
+### Features
+
+- **Button:** default MainButton isAsync to true ([9f2d52a](https://github.com/bosinc/pear-shared/commit/9f2d52ab031268c3d75b4f909facabcdec7d0698))
+- **Button:** use rem glyph sizes and visible focus rings ([8bb1aa0](https://github.com/bosinc/pear-shared/commit/8bb1aa0b07b54a2c038faadd1718accbae20c69f))
+- **hooks:** add useQueryParamState ([ca49395](https://github.com/bosinc/pear-shared/commit/ca4939535af1f531b6594812963e7eff3084fc94))
+
 ## [0.1.31](https://github.com/bosinc/pear-shared/compare/0.1.30...0.1.31) (2026-12-02)
 
 ### Bug Fixes
