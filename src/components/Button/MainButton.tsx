@@ -2,7 +2,7 @@ import { CircularProgress, Button as MuiButton, styled } from '@mui/material';
 import { useBoolean, useMemoizedFn } from 'ahooks';
 import { type MouseEvent, type ReactElement, type ReactNode } from 'react';
 
-import { isPromiseLike } from '@/utils';
+import { isNumber, isPromiseLike, isString } from '@/utils';
 
 import { getButtonStyles } from './getButtonStyles';
 import {
@@ -27,10 +27,10 @@ const StyledMainButton = styled(MuiButton, {
 );
 
 function resolveAccessibleName(label: ReactNode, children: ReactNode) {
-  if (typeof label === 'string' || typeof label === 'number') {
+  if (isString(label) || isNumber(label)) {
     return String(label);
   }
-  if (typeof children === 'string' || typeof children === 'number') {
+  if (isString(children) || isNumber(children)) {
     return String(children);
   }
   return undefined;

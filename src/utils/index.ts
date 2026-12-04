@@ -14,6 +14,7 @@ export * from './isIOS';
 export * from './isIPad';
 export * from './isNil';
 export * from './isNull';
+export * from './isNumber';
 export * from './isObject';
 export * from './isPromiseLike';
 export * from './isSafari';
