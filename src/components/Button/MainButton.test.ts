@@ -29,6 +29,33 @@ describe('MainButton loading accessibility', () => {
     expect(html).not.toContain('>Save<');
   });
 
+  it('falls back to string children for the name while loading', () => {
+    const html = renderButton({ children: 'Submit', loading: true });
+
+    expect(html).toContain('aria-label="Submit"');
+  });
+
+  it('prefers a caller-provided aria-label while loading', () => {
+    const html = renderButton({
+      label: 'Save',
+      loading: true,
+      'aria-label': 'Save draft',
+    });
+
+    expect(html).toContain('aria-label="Save draft"');
+    expect(html).not.toContain('aria-label="Save"');
+  });
+
+  it('omits aria-label while loading when no name can be resolved', () => {
+    const html = renderButton({
+      label: createElement('span', null, 'Save'),
+      loading: true,
+    });
+
+    expect(html).toContain('aria-busy="true"');
+    expect(html).not.toContain('aria-label=');
+  });
+
   it('restores the visible label when not loading', () => {
     const html = renderButton({ label: 'Save' });
 

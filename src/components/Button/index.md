@@ -182,16 +182,16 @@ export default () => (
 
 ### MainButtonProps
 
-| Property | Description                           | Type        | Default |
-| -------- | ------------------------------------- | ----------- | ------- |
-| label    | Button text when `children` is absent | `ReactNode` | `-`     |
-| icon     | Icon shorthand for `startIcon`        | `ReactNode` | `-`     |
-| loading  | Shows spinner and disables button     | `boolean`   | `-`     |
-| isAsync  | Auto-loading while `onClick` Promise  | `boolean`   | `true`  |
+| Property   | Description                           | Type                                     | Default                     |
+| ---------- | ------------------------------------- | ---------------------------------------- | --------------------------- |
+| label      | Button text when `children` is absent | `ReactNode`                              | `-`                         |
+| icon       | Icon shorthand for `startIcon`        | `ReactNode`                              | `-`                         |
+| loading    | Shows spinner and disables button     | `boolean`                                | `-`                         |
+| isAsync    | Auto-loading while `onClick` Promise  | `boolean`                                | `true`                      |
+| appearance | Btn-CTA style                         | `ButtonAppearance` (`BUTTON_APPEARANCE`) | `BUTTON_APPEARANCE.PRIMARY` |
+| size       | Component size                        | `UiSize` (`UI_SIZE`)                     | `UI_SIZE.MEDIUM`            |
 
-While `loading` / auto-loading is active, MainButton keeps the action’s accessible name via `aria-label`, sets `aria-busy`, and marks the spinner `aria-hidden`.
-| appearance | Btn-CTA style | `ButtonAppearance` (`BUTTON_APPEARANCE`) | `BUTTON_APPEARANCE.PRIMARY` |
-| size | Component size | `UiSize` (`UI_SIZE`) | `UI_SIZE.MEDIUM` |
+While `loading` / auto-loading is active, MainButton keeps the action’s accessible name via `aria-label`, sets `aria-busy`, and marks the spinner `aria-hidden`. The name comes from `aria-label`, then a string/number `label`, then a string/number `children`; if `label` and `children` are other nodes (e.g. elements), pass `aria-label` yourself.
 
 Shared size scale lives in `UI_SIZE` — other Pear components reuse the same values. MainButton-specific Figma mapping is internal.
 
