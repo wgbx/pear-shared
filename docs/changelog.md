@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+## [0.1.34](https://github.com/bosinc/pear-shared/compare/0.1.33...0.1.34) (2026-12-10)
+
+### Features
+
+- **StepProgress:** add step progress header component ([822bc74](https://github.com/bosinc/pear-shared/commit/822bc740eb503c267a3b5747eadea67bf7a39922))
+
 ## [0.1.33](https://github.com/bosinc/pear-shared/compare/0.1.32...0.1.33) (2026-12-04)
 
 ### Bug Fixes
