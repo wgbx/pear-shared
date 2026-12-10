@@ -23,6 +23,7 @@ export * from './SelectDropdown';
 export * from './Sortable';
 export * from './Spin';
 export * from './StatusTag';
+export * from './StepProgress';
 export * from './Tabs';
 export * from './TextAlignToggle';
 export * from './Tooltip';
