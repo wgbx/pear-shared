@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+# [0.2.1](https://github.com/bosinc/pear-shared/compare/0.2.0...0.2.1) (2026-12-23)
+
+### Features
+
+- **TextCollapse:** add a text expand/collapse component
+
 # [0.2.0](https://github.com/bosinc/pear-shared/compare/0.1.34...0.2.0) (2026-12-17)
 
 - feat(formatDateTimeDisplay)!: add full/short variants ([93b0bb6](https://github.com/bosinc/pear-shared/commit/93b0bb682391ed3bb095e9163a6c97cfdd1e05b6))
