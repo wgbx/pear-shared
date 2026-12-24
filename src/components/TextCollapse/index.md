@@ -68,7 +68,7 @@ export default () => {
 
 ### Custom Labels and Slots
 
-Use `expandLabel` and `collapseLabel` for localized accessible names. Use `slotProps.toggleButton` for the button container and `iconProps` for the chevron SVG.
+Use `expandLabel` and `collapseLabel` for localized accessible names. Use `slotProps.toggleButton` to customize the button container. The chevron automatically fills the button and inherits its color.
 
 ```tsx
 import { TextCollapse } from '@bosinc/shared';
@@ -87,13 +87,13 @@ export default () => {
             sx: {
               width: '1.5rem',
               height: '1.5rem',
+              color: 'green.900',
             },
           },
         }}
-        iconProps={{ size: '1.25rem', color: 'green' }}
       >
-        This example provides localized accessible labels and custom styles for
-        the button container and chevron SVG.
+        This example provides localized accessible labels and a custom button
+        size and color.
       </TextCollapse>
     </Box>
   );
@@ -111,7 +111,6 @@ export default () => {
 | toggleOnTextClick | Whether overflowing text toggles expansion      | `boolean`               | -        | `true`       |
 | expandLabel       | Accessible label for the expand button          | `string`                | -        | `'Expand'`   |
 | collapseLabel     | Accessible label for the collapse button        | `string`                | -        | `'Collapse'` |
-| iconProps         | Props passed to the chevron SVG                 | `IconProps`             | -        | -            |
 | slotProps         | Props for the root text and toggle button slots | `TextCollapseSlotProps` | -        | -            |
 
 ### TextCollapseSlotProps

@@ -1,5 +1,4 @@
 import { type IconButtonProps, type TypographyProps } from '@mui/material';
-import type { IconProps } from '@mingcute/react';
 import type { ReactNode } from 'react';
 
 export type TextCollapseSlotProps = {
@@ -17,7 +16,5 @@ export type TextCollapseProps = {
   expandLabel?: string;
   /** Accessible label for the button that collapses expanded text. */
   collapseLabel?: string;
-  /** Props passed to the chevron SVG inside the toggle button. */
-  iconProps?: IconProps;
   slotProps?: TextCollapseSlotProps;
 };

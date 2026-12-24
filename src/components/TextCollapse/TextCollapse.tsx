@@ -88,7 +88,6 @@ export function TextCollapse({
   toggleOnTextClick = true,
   expandLabel = 'Expand',
   collapseLabel = 'Collapse',
-  iconProps,
   slotProps,
 }: TextCollapseProps): ReactElement {
   const textId = useId();
@@ -190,7 +189,7 @@ export function TextCollapse({
           <ChevronContainer
             sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
           >
-            <DownLine {...iconProps} size={iconProps?.size ?? '100%'} />
+            <DownLine size="100%" />
           </ChevronContainer>
         </ToggleButton>
       ) : null}
