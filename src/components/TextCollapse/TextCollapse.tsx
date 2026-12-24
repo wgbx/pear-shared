@@ -3,6 +3,8 @@
 import {
   Collapse as MuiCollapse,
   IconButton,
+  type SxProps,
+  type Theme,
   Typography,
   styled,
 } from '@mui/material';
@@ -64,8 +66,10 @@ const ToggleButton = styled(IconButton)({
   fontSize: '0.875rem',
 });
 
-const Chevron = styled('span')({
+const ChevronContainer = styled('span')({
   display: 'inline-flex',
+  width: '100%',
+  height: '100%',
   transition: 'transform 200ms ease',
   '@media (prefers-reduced-motion: reduce)': {
     transitionDuration: '0ms',
@@ -184,11 +188,18 @@ export function TextCollapse({
           aria-controls={textId}
           onClick={handleToggle}
         >
-          <Chevron
-            sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          <ChevronContainer
+            sx={
+              [
+                { transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' },
+                ...(Array.isArray(slotProps?.icon?.sx)
+                  ? slotProps.icon.sx
+                  : [slotProps?.icon?.sx ?? {}]),
+              ] as SxProps<Theme>
+            }
           >
-            <DownLine size="0.875rem" />
-          </Chevron>
+            <DownLine size="100%" />
+          </ChevronContainer>
         </ToggleButton>
       ) : null}
     </Container>

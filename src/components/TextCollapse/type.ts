@@ -1,9 +1,17 @@
-import { type IconButtonProps, type TypographyProps } from '@mui/material';
+import {
+  type IconButtonProps,
+  type SxProps,
+  type Theme,
+  type TypographyProps,
+} from '@mui/material';
 import type { ReactNode } from 'react';
 
 export type TextCollapseSlotProps = {
   root?: Omit<TypographyProps, 'children'>;
   toggleButton?: Omit<IconButtonProps, 'children' | 'onClick'>;
+  icon?: {
+    sx?: SxProps<Theme>;
+  };
 };
 
 export type TextCollapseProps = {

@@ -68,7 +68,7 @@ export default () => {
 
 ### Custom Labels and Slots
 
-Use `expandLabel` and `collapseLabel` for localized accessible names. Pass props through `slotProps` to customize the root text and toggle button.
+Use `expandLabel` and `collapseLabel` for localized accessible names. Pass props through `slotProps` to customize the root text and toggle button size or color.
 
 ```tsx
 import { TextCollapse } from '@bosinc/shared';
@@ -83,7 +83,19 @@ export default () => {
         collapseLabel="Hide full description"
         slotProps={{
           root: { sx: { color: 'shades.700', fontSize: '0.875rem' } },
-          toggleButton: { sx: { width: '1.5rem', height: '1.5rem' } },
+          toggleButton: {
+            sx: {
+              width: '1.5rem',
+              height: '1.5rem',
+            },
+          },
+          icon: {
+            sx: {
+              width: '1.25rem',
+              height: '1.25rem',
+              color: 'green.900',
+            },
+          },
         }}
       >
         This example provides localized accessible labels and custom styles for
@@ -113,3 +125,4 @@ export default () => {
 | ------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ |
 | root         | Props passed to the root `Typography`; excludes `children`                          | `Omit<TypographyProps, 'children'>`              |
 | toggleButton | Props passed to the expand/collapse `IconButton`; excludes `children` and `onClick` | `Omit<IconButtonProps, 'children' \| 'onClick'>` |
+| icon         | Styles passed to the chevron icon wrapper                                           | `{ sx?: SxProps<Theme> }`                        |
