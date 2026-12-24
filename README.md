@@ -163,3 +163,5 @@ Detailed release instructions: see `docs/maintainer.md`.
 ## LICENSE
 
 MIT
+
+<!-- trigger docs build: 2026-12-24 -->
