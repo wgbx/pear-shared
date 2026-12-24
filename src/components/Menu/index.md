@@ -179,12 +179,11 @@ export default () => {
 
 ### Navigation items
 
-Items that only go to another page take an **`href`** instead of an `onClick` that navigates, so they render a real `<a href>` (keeping `role="menuitem"`, so screen readers announce a link and users can open it in a new tab). Pass the app router's link as **`LinkComponent`** for client-side navigation; without it the item is a plain `<a>`. `autoClose` still closes the menu after the click.
+Items that only go to another page take an **`href`** instead of an `onClick` that navigates, so they render a real `<a href>` (keeping `role="menuitem"`, so screen readers announce a link and users can open it in a new tab). Href items render with the theme's link component (`MuiButtonBase.defaultProps.LinkComponent`, the same one Button and IconButton use for `href`), so apps that set it get client-side navigation with no extra prop; without it the item is a plain `<a>`. `LinkComponent` overrides it for one item. `autoClose` still closes the menu after the click.
 
 ```tsx
 import { Button, MenuDropdown, useAnchorEl } from '@bosinc/shared';
 import { Edit2Line, EyeLine } from '@mingcute/react';
-import NextLink from 'next/link';
 
 export default () => {
   const { onClick, ...menuProps } = useAnchorEl();
@@ -195,13 +194,11 @@ export default () => {
         icon: EyeLine,
         label: 'View event',
         href: '/events/1',
-        LinkComponent: NextLink,
       },
       {
         icon: Edit2Line,
         label: 'Edit',
         href: '/events/1/edit',
-        LinkComponent: NextLink,
       },
     ],
   ];
@@ -238,13 +235,13 @@ Same shape as **`MenuItemProps`**, plus optional **`autoClose`** (see below). Al
 
 ### MenuItemProps
 
-| Property      | Description                                                                              | Type                                                                 | Required | Default |
-| ------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------- |
-| icon          | Leading icon. Pass component reference, e.g. `ProfileLine`.                              | `ElementType`                                                        | `-`      | `-`     |
-| label         | Item text                                                                                | `ReactNode`                                                          | `true`   | `-`     |
-| onClick       | Click callback for enabled item                                                          | `() => void \| Promise<void>`                                        | `-`      | `-`     |
-| href          | Destination for items that only navigate; renders an `<a href>` (ignored while disabled) | `string`                                                             | `-`      | `-`     |
-| LinkComponent | Component that renders `href` items, e.g. the app router's link                          | `ElementType`                                                        | `-`      | `'a'`   |
-| disabled      | Disable click interaction                                                                | `boolean`                                                            | `-`      | `false` |
-| type          | Item semantic type. Set `type: 'string'` to render label text in `red.700`.              | `'string'`                                                           | `-`      | `-`     |
-| slotProps     | Optional style overrides                                                                 | `{ icon?: { sx?: SxProps<Theme> }; text?: { sx?: SxProps<Theme> } }` | `-`      | `-`     |
+| Property      | Description                                                                              | Type                                                                 | Required | Default                                           |
+| ------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------- |
+| icon          | Leading icon. Pass component reference, e.g. `ProfileLine`.                              | `ElementType`                                                        | `-`      | `-`                                               |
+| label         | Item text                                                                                | `ReactNode`                                                          | `true`   | `-`                                               |
+| onClick       | Click callback for enabled item                                                          | `() => void \| Promise<void>`                                        | `-`      | `-`                                               |
+| href          | Destination for items that only navigate; renders an `<a href>` (ignored while disabled) | `string`                                                             | `-`      | `-`                                               |
+| LinkComponent | Overrides the component that renders `href` items                                        | `ElementType`                                                        | `-`      | theme `MuiButtonBase` `LinkComponent`, else `'a'` |
+| disabled      | Disable click interaction                                                                | `boolean`                                                            | `-`      | `false`                                           |
+| type          | Item semantic type. Set `type: 'string'` to render label text in `red.700`.              | `'string'`                                                           | `-`      | `-`                                               |
+| slotProps     | Optional style overrides                                                                 | `{ icon?: { sx?: SxProps<Theme> }; text?: { sx?: SxProps<Theme> } }` | `-`      | `-`                                               |

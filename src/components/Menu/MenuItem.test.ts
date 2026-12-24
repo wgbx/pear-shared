@@ -50,6 +50,25 @@ describe('MenuItem links', () => {
     expect(html).toContain('href="/events/1"');
   });
 
+  it("renders href items through the theme's ButtonBase LinkComponent", () => {
+    const linkTheme = createTheme({
+      palette: { shades: { 900: '#111111' } } as never,
+      components: {
+        MuiButtonBase: { defaultProps: { LinkComponent: RouterLink } },
+      },
+    });
+    const html = renderToString(
+      createElement(
+        ThemeProvider,
+        { theme: linkTheme },
+        createElement(MenuItem, { label: 'View event', href: '/events/1' }),
+      ),
+    ).replace(/<style[^>]*>.*?<\/style>/g, '');
+
+    expect(html).toContain('data-router-link=""');
+    expect(html).toContain('href="/events/1"');
+  });
+
   it('drops the destination when disabled', () => {
     const html = renderItem({
       label: 'View event',
