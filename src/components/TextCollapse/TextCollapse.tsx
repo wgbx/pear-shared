@@ -6,7 +6,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { DownLine, UpLine } from '@mingcute/react';
+import { DownLine } from '@mingcute/react';
 import { useMemoizedFn } from 'ahooks';
 import {
   type MouseEvent,
@@ -64,6 +64,14 @@ const ToggleButton = styled(IconButton)({
   fontSize: '0.875rem',
 });
 
+const Chevron = styled('span')({
+  display: 'inline-flex',
+  transition: 'transform 200ms ease',
+  '@media (prefers-reduced-motion: reduce)': {
+    transitionDuration: '0ms',
+  },
+});
+
 function isOverflowing(element: HTMLElement): boolean {
   return (
     element.scrollHeight > element.clientHeight ||
@@ -88,7 +96,6 @@ export function TextCollapse({
   const [isClamped, setIsClamped] = useState(true);
   const [collapsedHeight, setCollapsedHeight] = useState<number>();
   const canToggleText = toggleOnTextClick && truncated;
-  const Chevron = expanded ? UpLine : DownLine;
 
   const handleToggle = useMemoizedFn((event: MouseEvent) => {
     event.stopPropagation();
@@ -182,7 +189,11 @@ export function TextCollapse({
           aria-controls={textId}
           onClick={handleToggle}
         >
-          <Chevron size="0.875rem" />
+          <Chevron
+            sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          >
+            <DownLine size="0.875rem" />
+          </Chevron>
         </ToggleButton>
       ) : null}
     </Container>
