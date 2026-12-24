@@ -66,6 +66,25 @@ export default () => {
 };
 ```
 
+### Disable Animation
+
+Pass `animated={false}` to switch immediately between the collapsed and expanded states.
+
+```tsx
+import { TextCollapse } from '@bosinc/shared';
+import { Box } from '@mui/material';
+
+export default () => {
+  return (
+    <Box sx={{ width: 240 }}>
+      <TextCollapse lines={2} animated={false}>
+        This text expands and collapses immediately without a height transition.
+      </TextCollapse>
+    </Box>
+  );
+};
+```
+
 ### Custom Labels and Slots
 
 Use `expandLabel` and `collapseLabel` for localized accessible names. Pass props through `slotProps` to customize the root text and toggle button.
@@ -98,14 +117,15 @@ export default () => {
 
 ### TextCollapseProps
 
-| Property          | Description                                     | Type                    | Required | Default      |
-| ----------------- | ----------------------------------------------- | ----------------------- | -------- | ------------ |
-| children          | Text content to render                          | `ReactNode`             | ✅       | -            |
-| lines             | Maximum visible lines before truncation         | `number`                | -        | `1`          |
-| toggleOnTextClick | Whether overflowing text toggles expansion      | `boolean`               | -        | `true`       |
-| expandLabel       | Accessible label for the expand button          | `string`                | -        | `'Expand'`   |
-| collapseLabel     | Accessible label for the collapse button        | `string`                | -        | `'Collapse'` |
-| slotProps         | Props for the root text and toggle button slots | `TextCollapseSlotProps` | -        | -            |
+| Property          | Description                                        | Type                    | Required | Default      |
+| ----------------- | -------------------------------------------------- | ----------------------- | -------- | ------------ |
+| children          | Text content to render                             | `ReactNode`             | ✅       | -            |
+| lines             | Maximum visible lines before truncation            | `number`                | -        | `1`          |
+| toggleOnTextClick | Whether overflowing text toggles expansion         | `boolean`               | -        | `true`       |
+| animated          | Whether expanding and collapsing uses a transition | `boolean`               | -        | `true`       |
+| expandLabel       | Accessible label for the expand button             | `string`                | -        | `'Expand'`   |
+| collapseLabel     | Accessible label for the collapse button           | `string`                | -        | `'Collapse'` |
+| slotProps         | Props for the root text and toggle button slots    | `TextCollapseSlotProps` | -        | -            |
 
 ### TextCollapseSlotProps
 

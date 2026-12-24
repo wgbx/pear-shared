@@ -76,6 +76,7 @@ export function TextCollapse({
   children,
   lines = 1,
   toggleOnTextClick = true,
+  animated = true,
   expandLabel = 'Expand',
   collapseLabel = 'Collapse',
   slotProps,
@@ -91,8 +92,13 @@ export function TextCollapse({
 
   const handleToggle = useMemoizedFn((event: MouseEvent) => {
     event.stopPropagation();
-    if (!expanded) setIsClamped(false);
-    setExpanded(!expanded);
+    const nextExpanded = !expanded;
+    setExpanded(nextExpanded);
+    if (animated) {
+      if (nextExpanded) setIsClamped(false);
+    } else {
+      setIsClamped(!nextExpanded);
+    }
   });
 
   const handleEnter = useMemoizedFn(() => {
@@ -154,7 +160,7 @@ export function TextCollapse({
       >
         {children}
       </MeasureText>
-      {truncated && collapsedHeight !== undefined ? (
+      {animated && truncated && collapsedHeight !== undefined ? (
         <AnimatedText
           in={expanded}
           collapsedSize={collapsedHeight}
