@@ -69,7 +69,19 @@ const MenuItemIcon = styled(Box, {
 }));
 
 export const MenuItem = forwardRef<HTMLLIElement, MenuItemProps>(
-  ({ icon: IconComponent, label, onClick, disabled, type, slotProps }, ref) => {
+  (
+    {
+      icon: IconComponent,
+      label,
+      onClick,
+      href,
+      LinkComponent = 'a',
+      disabled,
+      type,
+      slotProps,
+    },
+    ref,
+  ) => {
     const [loading, { setTrue: startLoading, setFalse: stopLoading }] =
       useBoolean(false);
     const isDisabled = Boolean(disabled) || loading;
@@ -99,8 +111,17 @@ export const MenuItem = forwardRef<HTMLLIElement, MenuItemProps>(
       return label;
     }
 
+    // A disabled item has no destination, so it keeps the plain `<li>`.
+    const linkProps =
+      href && !isDisabled ? { component: LinkComponent, href } : null;
+
     return (
-      <StyledMenuItem ref={ref} onClick={handleClick} disabled={isDisabled}>
+      <StyledMenuItem
+        ref={ref}
+        onClick={handleClick}
+        disabled={isDisabled}
+        {...linkProps}
+      >
         <MenuItemStack disabled={isDisabled}>
           {IconComponent ? (
             <MenuItemIcon
