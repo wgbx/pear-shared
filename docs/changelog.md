@@ -5,6 +5,17 @@ order: 2
 
 # Changelog
 
+## [0.2.3](https://github.com/bosinc/pear-shared/compare/0.2.0...0.2.3) (2026-12-24)
+
+### Features
+
+- **MenuItem:** add href and LinkComponent for navigation items ([806cf55](https://github.com/bosinc/pear-shared/commit/806cf5567d87991bd486f8c339f96626ff200561))
+- **text:** add animation opt-out ([54b91b0](https://github.com/bosinc/pear-shared/commit/54b91b099abdb54284300e42ad54dadb9b0ecb67))
+- **text:** add TextCollapse component ([14062ae](https://github.com/bosinc/pear-shared/commit/14062aee3c9772075965bf3c659c8a1b1a20105f))
+- **text:** animate collapse chevron ([86b78f1](https://github.com/bosinc/pear-shared/commit/86b78f1e31e2f388651b34bc284eca0a09f1c9df))
+- **text:** animate TextCollapse transitions ([3f74c9a](https://github.com/bosinc/pear-shared/commit/3f74c9a0af4d9ad3a9a1322655e84f2f6e597d9f))
+- **text:** customize collapse icon ([54c5c63](https://github.com/bosinc/pear-shared/commit/54c5c63f31b3a20560a9046e2cd029e188a818ad))
+
 # [0.2.2](https://github.com/bosinc/pear-shared/compare/0.2.1...0.2.2) (2026-12-24)
 
 ### Features
