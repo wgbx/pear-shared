@@ -22,6 +22,13 @@ export interface MenuItemProps {
   icon?: ElementType;
   label: ReactNode;
   onClick?: () => void | Promise<void>;
+  /**
+   * Destination for items that only navigate. The item renders an `<a href>`
+   * (still `role="menuitem"`) instead of an `<li>`; `onClick` still runs on click.
+   */
+  href?: string;
+  /** Component that renders `href` items, e.g. the app router's link. Defaults to `'a'`. */
+  LinkComponent?: ElementType;
   disabled?: boolean;
   type?: string;
   slotProps?: {
