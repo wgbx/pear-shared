@@ -4,7 +4,7 @@ title: TextCollapse
 
 # TextCollapse
 
-Displays text with a line clamp when it overflows. Users can expand and collapse the text with the arrow button, and clicking the text toggles it by default.
+Displays text with a line clamp when it overflows. Users can expand and collapse the text with a smooth height transition, and clicking the text toggles it by default.
 
 ## Examples
 
@@ -68,7 +68,7 @@ export default () => {
 
 ### Custom Labels and Slots
 
-Use `expandLabel` and `collapseLabel` for localized accessible names. Pass props through `slotProps` to customize the root text and toggle button.
+Use `expandLabel` and `collapseLabel` for localized accessible names. Use `slotProps.toggleButton` to customize the button container. The chevron automatically fills the button and inherits its color.
 
 ```tsx
 import { TextCollapse } from '@bosinc/shared';
@@ -83,11 +83,17 @@ export default () => {
         collapseLabel="Hide full description"
         slotProps={{
           root: { sx: { color: 'shades.700', fontSize: '0.875rem' } },
-          toggleButton: { sx: { width: '1.5rem', height: '1.5rem' } },
+          toggleButton: {
+            sx: {
+              width: '1.5rem',
+              height: '1.5rem',
+              color: 'green.900',
+            },
+          },
         }}
       >
-        This example provides localized accessible labels and custom styles for
-        both slots.
+        This example provides localized accessible labels and a custom button
+        size and color.
       </TextCollapse>
     </Box>
   );

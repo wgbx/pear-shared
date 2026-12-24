@@ -1,7 +1,12 @@
 'use client';
 
-import { IconButton, Typography, styled } from '@mui/material';
-import { DownLine, UpLine } from '@mingcute/react';
+import {
+  Collapse as MuiCollapse,
+  IconButton,
+  Typography,
+  styled,
+} from '@mui/material';
+import { DownLine } from '@mingcute/react';
 import { useMemoizedFn } from 'ahooks';
 import {
   type MouseEvent,
@@ -43,12 +48,30 @@ const MeasureText = styled(ClampedText)({
   visibility: 'hidden',
 });
 
+const AnimatedText = styled(MuiCollapse)({
+  flex: 1,
+  minWidth: 0,
+  '@media (prefers-reduced-motion: reduce)': {
+    transitionDuration: '0ms !important',
+  },
+});
+
 const ToggleButton = styled(IconButton)({
   flexShrink: 0,
   width: '0.875rem',
   height: '0.875rem',
   padding: 0,
   fontSize: '0.875rem',
+});
+
+const ChevronContainer = styled('span')({
+  display: 'inline-flex',
+  width: '100%',
+  height: '100%',
+  transition: 'transform 200ms ease',
+  '@media (prefers-reduced-motion: reduce)': {
+    transitionDuration: '0ms',
+  },
 });
 
 function isOverflowing(element: HTMLElement): boolean {
@@ -71,20 +94,38 @@ export function TextCollapse({
   const measureRef = useRef<HTMLSpanElement>(null);
   const [truncated, setTruncated] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [isClamped, setIsClamped] = useState(true);
+  const [collapsedHeight, setCollapsedHeight] = useState<number>();
   const canToggleText = toggleOnTextClick && truncated;
-  const Chevron = expanded ? UpLine : DownLine;
 
   const handleToggle = useMemoizedFn((event: MouseEvent) => {
     event.stopPropagation();
-    setExpanded((previous) => !previous);
+    const nextExpanded = !expanded;
+    setExpanded(nextExpanded);
+    if (nextExpanded) setIsClamped(false);
+  });
+
+  const handleEnter = useMemoizedFn(() => {
+    setIsClamped(false);
+  });
+
+  const handleExited = useMemoizedFn(() => {
+    setIsClamped(true);
   });
 
   const updateTruncated = useMemoizedFn(() => {
     const element = measureRef.current;
     if (!element) return;
     const next = isOverflowing(element);
+    const nextCollapsedHeight = element.clientHeight;
+    setCollapsedHeight((previous) =>
+      previous === nextCollapsedHeight ? previous : nextCollapsedHeight,
+    );
     setTruncated((previous) => (previous === next ? previous : next));
-    if (!next) setExpanded(false);
+    if (!next) {
+      setExpanded(false);
+      setIsClamped(true);
+    }
   });
 
   useLayoutEffect(() => {
@@ -100,6 +141,20 @@ export function TextCollapse({
     };
   }, [children, lines, updateTruncated]);
 
+  const textNode = (
+    <ClampedText
+      id={textId}
+      data-expandable-text={canToggleText || undefined}
+      onClick={canToggleText ? handleToggle : undefined}
+      sx={{
+        WebkitLineClamp: isClamped ? lines : 'unset',
+        cursor: canToggleText ? 'pointer' : undefined,
+      }}
+    >
+      {children}
+    </ClampedText>
+  );
+
   return (
     <Container component="span" {...slotProps?.root}>
       <MeasureText
@@ -109,17 +164,19 @@ export function TextCollapse({
       >
         {children}
       </MeasureText>
-      <ClampedText
-        id={textId}
-        data-expandable-text={canToggleText || undefined}
-        onClick={canToggleText ? handleToggle : undefined}
-        sx={{
-          WebkitLineClamp: expanded ? 'unset' : lines,
-          cursor: canToggleText ? 'pointer' : undefined,
-        }}
-      >
-        {children}
-      </ClampedText>
+      {truncated && collapsedHeight !== undefined ? (
+        <AnimatedText
+          in={expanded}
+          collapsedSize={collapsedHeight}
+          timeout={200}
+          onEnter={handleEnter}
+          onExited={handleExited}
+        >
+          {textNode}
+        </AnimatedText>
+      ) : (
+        textNode
+      )}
       {truncated ? (
         <ToggleButton
           color="inherit"
@@ -129,7 +186,11 @@ export function TextCollapse({
           aria-controls={textId}
           onClick={handleToggle}
         >
-          <Chevron size="0.875rem" />
+          <ChevronContainer
+            sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
+          >
+            <DownLine size="100%" />
+          </ChevronContainer>
         </ToggleButton>
       ) : null}
     </Container>

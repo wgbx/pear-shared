@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+# [0.2.2](https://github.com/bosinc/pear-shared/compare/0.2.1...0.2.2) (2026-12-24)
+
+### Features
+
+- **TextCollapse:** animate expand and collapse transitions
+
 # [0.2.1](https://github.com/bosinc/pear-shared/compare/0.2.0...0.2.1) (2026-12-23)
 
 ### Features
