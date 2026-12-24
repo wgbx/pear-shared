@@ -4,7 +4,7 @@ title: TextCollapse
 
 # TextCollapse
 
-Displays text with a line clamp when it overflows. Users can expand and collapse the text with the arrow button, and clicking the text toggles it by default.
+Displays text with a line clamp when it overflows. Users can expand and collapse the text with a smooth height transition, and clicking the text toggles it by default.
 
 ## Examples
 
