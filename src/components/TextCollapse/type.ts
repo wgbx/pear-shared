@@ -12,8 +12,6 @@ export type TextCollapseProps = {
   lines?: number;
   /** Allows overflowing text to toggle expansion. Defaults to `true`. */
   toggleOnTextClick?: boolean;
-  /** Uses a height transition when expanding and collapsing. Defaults to `true`. */
-  animated?: boolean;
   /** Accessible label for the button that expands truncated text. */
   expandLabel?: string;
   /** Accessible label for the button that collapses expanded text. */
