@@ -27,7 +27,10 @@ export interface MenuItemProps {
    * (still `role="menuitem"`) instead of an `<li>`; `onClick` still runs on click.
    */
   href?: string;
-  /** Component that renders `href` items, e.g. the app router's link. Defaults to `'a'`. */
+  /**
+   * Component that renders `href` items. Defaults to the theme's
+   * `MuiButtonBase.defaultProps.LinkComponent` (the app's router link), then `'a'`.
+   */
   LinkComponent?: ElementType;
   disabled?: boolean;
   type?: string;

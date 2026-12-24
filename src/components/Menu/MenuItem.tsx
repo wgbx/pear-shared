@@ -5,6 +5,7 @@ import {
   Stack,
   styled,
   Typography,
+  useTheme,
 } from '@mui/material';
 import { useBoolean } from 'ahooks';
 import { forwardRef, isValidElement } from 'react';
@@ -75,13 +76,17 @@ export const MenuItem = forwardRef<HTMLLIElement, MenuItemProps>(
       label,
       onClick,
       href,
-      LinkComponent = 'a',
+      LinkComponent,
       disabled,
       type,
       slotProps,
     },
     ref,
   ) => {
+    // `MenuItem` renders an `<li>`, so ButtonBase never swaps in the theme's link component on
+    // its own; href items use it here, like Button and IconButton do for `href`.
+    const themeLinkComponent =
+      useTheme().components?.MuiButtonBase?.defaultProps?.LinkComponent;
     const [loading, { setTrue: startLoading, setFalse: stopLoading }] =
       useBoolean(false);
     const isDisabled = Boolean(disabled) || loading;
@@ -113,7 +118,9 @@ export const MenuItem = forwardRef<HTMLLIElement, MenuItemProps>(
 
     // A disabled item has no destination, so it keeps the plain `<li>`.
     const linkProps =
-      href && !isDisabled ? { component: LinkComponent, href } : null;
+      href && !isDisabled
+        ? { component: LinkComponent ?? themeLinkComponent ?? 'a', href }
+        : null;
 
     return (
       <StyledMenuItem
