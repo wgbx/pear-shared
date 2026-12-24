@@ -3,8 +3,6 @@
 import {
   Collapse as MuiCollapse,
   IconButton,
-  type SxProps,
-  type Theme,
   Typography,
   styled,
 } from '@mui/material';
@@ -90,6 +88,7 @@ export function TextCollapse({
   toggleOnTextClick = true,
   expandLabel = 'Expand',
   collapseLabel = 'Collapse',
+  iconProps,
   slotProps,
 }: TextCollapseProps): ReactElement {
   const textId = useId();
@@ -189,16 +188,9 @@ export function TextCollapse({
           onClick={handleToggle}
         >
           <ChevronContainer
-            sx={
-              [
-                { transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' },
-                ...(Array.isArray(slotProps?.icon?.sx)
-                  ? slotProps.icon.sx
-                  : [slotProps?.icon?.sx ?? {}]),
-              ] as SxProps<Theme>
-            }
+            sx={{ transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)' }}
           >
-            <DownLine size="100%" />
+            <DownLine {...iconProps} size={iconProps?.size ?? '100%'} />
           </ChevronContainer>
         </ToggleButton>
       ) : null}

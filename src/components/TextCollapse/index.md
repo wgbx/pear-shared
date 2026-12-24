@@ -68,7 +68,7 @@ export default () => {
 
 ### Custom Labels and Slots
 
-Use `expandLabel` and `collapseLabel` for localized accessible names. Pass props through `slotProps` to customize the root text and toggle button size or color.
+Use `expandLabel` and `collapseLabel` for localized accessible names. Use `slotProps.toggleButton` for the button container and `iconProps` for the chevron SVG.
 
 ```tsx
 import { TextCollapse } from '@bosinc/shared';
@@ -89,17 +89,11 @@ export default () => {
               height: '1.5rem',
             },
           },
-          icon: {
-            sx: {
-              width: '1.25rem',
-              height: '1.25rem',
-              color: 'green.900',
-            },
-          },
         }}
+        iconProps={{ size: '1.25rem', color: 'green' }}
       >
         This example provides localized accessible labels and custom styles for
-        both slots.
+        the button container and chevron SVG.
       </TextCollapse>
     </Box>
   );
@@ -117,6 +111,7 @@ export default () => {
 | toggleOnTextClick | Whether overflowing text toggles expansion      | `boolean`               | -        | `true`       |
 | expandLabel       | Accessible label for the expand button          | `string`                | -        | `'Expand'`   |
 | collapseLabel     | Accessible label for the collapse button        | `string`                | -        | `'Collapse'` |
+| iconProps         | Props passed to the chevron SVG                 | `IconProps`             | -        | -            |
 | slotProps         | Props for the root text and toggle button slots | `TextCollapseSlotProps` | -        | -            |
 
 ### TextCollapseSlotProps
@@ -125,4 +120,3 @@ export default () => {
 | ------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------ |
 | root         | Props passed to the root `Typography`; excludes `children`                          | `Omit<TypographyProps, 'children'>`              |
 | toggleButton | Props passed to the expand/collapse `IconButton`; excludes `children` and `onClick` | `Omit<IconButtonProps, 'children' \| 'onClick'>` |
-| icon         | Styles passed to the chevron icon wrapper                                           | `{ sx?: SxProps<Theme> }`                        |
