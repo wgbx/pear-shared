@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+## [0.2.4](https://github.com/bosinc/pear-shared/compare/0.2.3...0.2.4) (2026-12-24)
+
+### Features
+
+- **MenuItem:** render href items with the theme link component ([098e808](https://github.com/bosinc/pear-shared/commit/098e808c42975525706499b06e8a9366b4ca9215))
+
 ## [0.2.3](https://github.com/bosinc/pear-shared/compare/0.2.0...0.2.3) (2026-12-24)
 
 ### Features
