@@ -1,6 +1,8 @@
-import { AlignCenterLine } from '@mingcute/react/align-center';
-import { AlignLeftLine } from '@mingcute/react/align-left';
-import { AlignRightLine } from '@mingcute/react/align-right';
+import {
+  AlignCenterLine,
+  AlignLeftLine,
+  AlignRightLine,
+} from '@mingcute/react';
 import { useMemo, type ReactElement } from 'react';
 
 import { IconToggle, type IconToggleProps } from '@/components/IconToggle';

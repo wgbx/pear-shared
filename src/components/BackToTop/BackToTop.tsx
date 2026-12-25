@@ -1,7 +1,7 @@
 'use client';
 
 import { Fade, IconButton, type IconButtonProps, styled } from '@mui/material';
-import { AlignArrowUpLine } from '@mingcute/react/align-arrow-up';
+import { AlignArrowUpLine } from '@mingcute/react';
 import { useMemoizedFn, useScroll } from 'ahooks';
 import { getTargetElement, type BasicTarget } from 'ahooks/es/utils/domTarget';
 import type { MouseEvent, ReactNode } from 'react';

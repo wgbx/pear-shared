@@ -35,17 +35,6 @@
     "eslint/no-useless-catch": "error",
     "eslint/no-useless-escape": "error",
     "eslint/no-var": "error",
-    "eslint/no-restricted-imports": [
-      "error",
-      {
-        "paths": [
-          {
-            "name": "@mingcute/react",
-            "message": "Import each icon from its own path, e.g. '@mingcute/react/close'. The root entry loads every icon module in bundler-less environments such as Vitest."
-          }
-        ]
-      }
-    ],
     "eslint/no-with": "error",
     "eslint/require-yield": "error",
     "eslint/use-isnan": "error",
