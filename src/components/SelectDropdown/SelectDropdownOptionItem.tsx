@@ -4,7 +4,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { CheckFill } from '@mingcute/react/check';
+import { CheckFill } from '@mingcute/react';
 import { useMemoizedFn } from 'ahooks';
 import { type ReactElement } from 'react';
 

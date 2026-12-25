@@ -1,7 +1,7 @@
 'use client';
 
 import { styled } from '@mui/material';
-import { InformationLine } from '@mingcute/react/information';
+import { InformationLine } from '@mingcute/react';
 import type { ReactElement } from 'react';
 
 import { Tooltip } from './Tooltip';
