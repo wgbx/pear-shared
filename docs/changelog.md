@@ -5,6 +5,12 @@ order: 2
 
 # Changelog
 
+## [0.2.5](https://github.com/bosinc/pear-shared/compare/0.2.4...0.2.5) (2026-12-25)
+
+### Bug Fixes
+
+- **icons:** import mingcute icons by subpath ([afe6be2](https://github.com/bosinc/pear-shared/commit/afe6be2821f287663230664ef50b490c4f1a5d67))
+
 ## [0.2.4](https://github.com/bosinc/pear-shared/compare/0.2.3...0.2.4) (2026-12-24)
 
 ### Features
