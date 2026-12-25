@@ -6,7 +6,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { DownLine } from '@mingcute/react';
+import { DownLine } from '@mingcute/react/down';
 import { useMemoizedFn } from 'ahooks';
 import {
   type MouseEvent,

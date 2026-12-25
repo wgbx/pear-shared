@@ -1,4 +1,4 @@
-import { CloseLine } from '@mingcute/react';
+import { CloseLine } from '@mingcute/react/close';
 import { IconButton, styled, type IconButtonProps } from '@mui/material';
 import { type ReactElement } from 'react';
 

@@ -1,4 +1,6 @@
-import { AlertLine, CheckCircleLine, WarningLine } from '@mingcute/react';
+import { AlertLine } from '@mingcute/react/alert';
+import { CheckCircleLine } from '@mingcute/react/check-circle';
+import { WarningLine } from '@mingcute/react/warning';
 import {
   type AlertProps,
   type ClickAwayListenerProps,

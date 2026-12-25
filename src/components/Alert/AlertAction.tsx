@@ -1,6 +1,6 @@
 'use client';
 
-import { CloseFill } from '@mingcute/react';
+import { CloseFill } from '@mingcute/react/close';
 import type { AlertProps } from '@mui/material';
 import { IconButton, Stack } from '@mui/material';
 import type { ReactNode } from 'react';

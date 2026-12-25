@@ -7,7 +7,7 @@ import {
   styled,
   useMediaQuery,
 } from '@mui/material';
-import { Settings5Line } from '@mingcute/react';
+import { Settings5Line } from '@mingcute/react/settings-5';
 import type { ElementType, ReactNode } from 'react';
 
 import { Tooltip } from '@/components/Tooltip';

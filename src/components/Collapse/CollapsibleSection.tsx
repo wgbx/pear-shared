@@ -3,7 +3,7 @@ import { useMemoizedFn } from 'ahooks';
 import { useState } from 'react';
 import { Collapse } from './Collapse';
 import { type CollapsibleSectionProps } from './collapsible-section-type';
-import { DownLine } from '@mingcute/react';
+import { DownLine } from '@mingcute/react/down';
 
 const StyledTrigger = styled(Stack, {
   name: 'PearCollapsibleSection',
